@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-title">
+  <h1>Flight Deals — {{ origin }} → {{ destination }}</h1>
+  <p>Sorted by price · Cancellable fares highlighted · Early July 2026</p>
+</div>
+
+{% if drop_alert %}
+<div class="alert-drop">
+  🎉 <strong>Price Drop Alert!</strong> Cheapest fare dropped {{ drop_alert.drop_pct }}%
+  — from ₹{{ "{:,}".format(drop_alert.previous) }} to ₹{{ "{:,}".format(drop_alert.current) }}. Book now!
+</div>
+{% endif %}
+
+<!-- Best Date Summary -->
+<div class="summary-cards">
+  <div class="card highlight">
+    <div class="card-label">Best Date</div>
+    <div class="card-value">{{ best_date[8:10] }} July 2026</div>
+    <div class="card-sub">Cheapest departure</div>
+  </div>
+  <div class="card highlight">
+    <div class="card-label">Best Price</div>
+    <div class="card-value">₹{{ "{:,}".format(best_price) }}</div>
+    <div class="card-sub">Lowest available</div>
+  </div>
+  <div class="card">
+    <div class="card-label">Route</div>
+    <div class="card-value">CCU → FRA</div>
+    <div class="card-sub">Via 1 stopover</div>
+  </div>
+  <div class="card">
+    <div class="card-label">Tip</div>
+    <div class="card-value">Book Flex fare</div>
+    <div class="card-sub">Free cancellation</div>
+  </div>
+</div>
+
+<!-- Date Picker -->
+<div class="section-head">
+  <h2>Search by Date</h2>
+</div>
+<form method="get" action="/" class="date-form">
+  <div class="date-pills">
+    {% for d in travel_dates %}
+    <button type="submit" name="date" value="{{ d }}"
+      class="pill {% if d == selected_date %}active{% endif %}">
+      {{ d[8:10] }} Jul
+    </button>
+    {% endfor %}
+  </div>
+</form>
+
+<!-- Results Table -->
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Airline</th>
+        <th>Route (via)</th>
+        <th>Duration</th>
+        <th>Price (₹)</th>
+        <th>Cancellable?</th>
+        <th>Fare Class</th>
+        <th>Book</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for f in flights %}
+      <tr class="{% if f.cancellable %}row-ok{% endif %} {% if loop.first %}row-best{% endif %}">
+        <td><strong>{{ f.airline }}</strong></td>
+        <td>{{ origin }} → {{ f.via }} → {{ destination }}</td>
+        <td>{{ f.duration }}</td>
+        <td class="price">₹{{ "{:,}".format(f.price_inr) }}</td>
+        <td>
+          {% if f.cancellable %}
+            <span class="badge green">✓ Yes</span>
+          {% else %}
+            <span class="badge red">✗ No</span>
+          {% endif %}
+        </td>
+        <td><span class="badge blue">{{ f.fare_label }}</span></td>
+        <td>
+          <a href="https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI2LTA3LTAxagcIARIDQ0NVcgcIARIDRlJB"
+             target="_blank" class="btn-book">Search ↗</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% if flights and flights[0].demo %}
+<p class="demo-note">* Prices are demo estimates based on real route averages. Add Amadeus API keys for live fares.</p>
+{% endif %}
+
+<!-- Price Calendar Heatmap -->
+<div class="section-head">
+  <h2>Price Calendar Heatmap</h2>
+  <p>Green = cheapest · Red = most expensive</p>
+</div>
+<div class="chart-wrap">
+  {{ heatmap_html | safe }}
+</div>
+
+<!-- Quick Booking Links -->
+<div class="section-head"><h2>Quick Search Links</h2></div>
+<div class="link-grid">
+  <a href="https://www.etihad.com/en-in/book/flights" target="_blank" class="link-card etihad">
+    <span class="link-airline">Etihad Airways</span>
+    <span class="link-note">Flex fare · CCU→AUH→FRA</span>
+    <span class="link-est">From ~₹27,500</span>
+  </a>
+  <a href="https://www.airindia.com/en-in/book-flights/kolkata-to-frankfurt-flights" target="_blank" class="link-card airindia">
+    <span class="link-airline">Air India</span>
+    <span class="link-note">Flexi fare · CCU→DEL→FRA</span>
+    <span class="link-est">From ~₹43,681</span>
+  </a>
+  <a href="https://www.qatarairways.com/en-in/flights/find-offers.html" target="_blank" class="link-card qatar">
+    <span class="link-airline">Qatar Airways</span>
+    <span class="link-note">Comfort fare · CCU→DOH→FRA</span>
+    <span class="link-est">From ~₹36,000</span>
+  </a>
+  <a href="https://www.kayak.co.in/flight-routes/Kolkata-Netaji-S-Chandra-CCU/Frankfurt-am-Main-FRA" target="_blank" class="link-card kayak">
+    <span class="link-airline">KAYAK Compare</span>
+    <span class="link-note">All airlines · filter flexible</span>
+    <span class="link-est">From ~₹26,169</span>
+  </a>
+</div>
+
+{% endblock %}

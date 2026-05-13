@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-title">
+  <h1>Price Drop Tracker</h1>
+  <p>Cheapest CCU → FRA fare logged every time you visit the Deals page</p>
+</div>
+
+<div class="section-head">
+  <h2>Price History Chart</h2>
+</div>
+<div class="chart-wrap">
+  {{ chart_html | safe }}
+</div>
+
+<div class="section-head">
+  <h2>How to Set Up Automatic Alerts</h2>
+</div>
+<div class="tips-grid">
+  <div class="tip-card">
+    <div class="tip-icon">🔔</div>
+    <h3>Google Flights Alert (Free)</h3>
+    <ol>
+      <li>Go to <a href="https://www.google.com/travel/flights" target="_blank">Google Flights</a></li>
+      <li>Search <strong>CCU → FRA</strong>, select your dates</li>
+      <li>Click the <strong>bell icon</strong> "Track prices"</li>
+      <li>Google emails you when the price drops</li>
+    </ol>
+  </div>
+  <div class="tip-card">
+    <div class="tip-icon">📊</div>
+    <h3>This Navigator (Auto-logs)</h3>
+    <p>Every time you open the <strong>Deals</strong> page, the cheapest fare is saved here automatically.
+    Visit daily and this chart will show you if prices are trending up or down.</p>
+    <p>A <span class="badge green">Price Drop Alert</span> banner appears on the Deals page if the fare drops ≥10%.</p>
+  </div>
+  <div class="tip-card">
+    <div class="tip-icon">📱</div>
+    <h3>Hopper App</h3>
+    <p>Hopper's AI predicts whether to buy now or wait.
+    Search CCU→FRA and it gives a colour-coded buy recommendation and sends push notifications when prices drop.</p>
+    <a href="https://www.hopper.com" target="_blank" class="btn-book">Open Hopper ↗</a>
+  </div>
+  <div class="tip-card">
+    <div class="tip-icon">⚡</div>
+    <h3>Airfarewatchdog</h3>
+    <p>Set a fare alert for Kolkata → Frankfurt. Sends email when a deal appears.
+    Good for catching flash sales and error fares.</p>
+    <a href="https://www.airfarewatchdog.com" target="_blank" class="btn-book">Set Alert ↗</a>
+  </div>
+</div>
+
+{% if history %}
+<div class="section-head"><h2>Recent Log (last 50 entries)</h2></div>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Checked At</th><th>Travel Date</th><th>Airline</th><th>Price (₹)</th></tr>
+    </thead>
+    <tbody>
+      {% for row in history %}
+      <tr>
+        <td>{{ row.recorded_at }}</td>
+        <td>{{ row.travel_date }}</td>
+        <td>{{ row.airline }}</td>
+        <td class="price">₹{{ "{:,}".format(row.price_inr) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="empty-state">
+  <p>No price history yet. <a href="/">Search for flights</a> to start logging prices.</p>
+</div>
+{% endif %}
+
+{% endblock %}

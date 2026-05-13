@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-title">
+  <h1>Stopover Bonus Finder</h1>
+  <p>Turn your CCU → FRA layover into a free mini-trip</p>
+</div>
+
+<div class="info-box green">
+  <strong>What is a stopover program?</strong>
+  Several airlines offer free or heavily discounted hotel stays + city tours when you have a long layover (20h+) at their hub.
+  Since there are no direct CCU→FRA flights, you'll always have a layover — you might as well make it a bonus destination!
+</div>
+
+<div class="stopover-grid">
+  {% for s in stopovers %}
+  <div class="stopover-card">
+    <div class="stopover-header">
+      <span class="flag">{{ s.flag }}</span>
+      <div>
+        <h2>{{ s.airline }}</h2>
+        <span class="route-badge">via {{ s.hub }}</span>
+      </div>
+      <span class="badge green">{{ s.duration }}</span>
+    </div>
+
+    <div class="stopover-body">
+      <div class="stopover-row">
+        <span class="label">Program</span>
+        <span>{{ s.program }}</span>
+      </div>
+      <div class="stopover-row">
+        <span class="label">Perks</span>
+        <span>{{ s.perks }}</span>
+      </div>
+      <div class="stopover-row">
+        <span class="label">How to book</span>
+        <span>{{ s.how }}</span>
+      </div>
+      <div class="stopover-row">
+        <span class="label">Best for</span>
+        <span>{{ s.best_for }}</span>
+      </div>
+      <div class="stopover-row">
+        <span class="label">Price impact</span>
+        <span class="badge green">{{ s.price_impact }}</span>
+      </div>
+    </div>
+
+    <div class="stopover-footer">
+      <a href="{{ s.url }}" target="_blank" class="btn-book">View Program ↗</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="info-box">
+  <h3>Mom-friendly recommendation</h3>
+  <p>For a solo older traveller, <strong>Etihad's Abu Dhabi Stopover</strong> is the most hassle-free:
+  Abu Dhabi airport is small and easy to navigate, the hotel is airport-adjacent, and the city tour
+  is guided. Turkish Airlines' Touristanbul is free but Istanbul airport is very large — better for
+  experienced travellers.</p>
+</div>
+
+{% endblock %}

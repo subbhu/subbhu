@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-title">
+  <h1>Travel Hacking Tips</h1>
+  <p>8 concrete, currently-working tricks to lower your airfare and simplify cancellation</p>
+</div>
+
+{% if critical %}
+<div class="section-head">
+  <h2>🔴 Must-Do (Critical)</h2>
+</div>
+<div class="tips-grid">
+  {% for tip in critical %}
+  <div class="tip-card critical">
+    <div class="tip-meta">
+      <span class="badge red">{{ tip.category }}</span>
+      <span class="tip-num">#{{ tip.id }}</span>
+    </div>
+    <h3>{{ tip.title }}</h3>
+    <p>{{ tip.detail }}</p>
+    <div class="tip-source">Source: {{ tip.source }}</div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% if high %}
+<div class="section-head">
+  <h2>🟡 High Priority</h2>
+</div>
+<div class="tips-grid">
+  {% for tip in high %}
+  <div class="tip-card high">
+    <div class="tip-meta">
+      <span class="badge blue">{{ tip.category }}</span>
+      <span class="tip-num">#{{ tip.id }}</span>
+    </div>
+    <h3>{{ tip.title }}</h3>
+    <p>{{ tip.detail }}</p>
+    <div class="tip-source">Source: {{ tip.source }}</div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% if other %}
+<div class="section-head">
+  <h2>🟢 Good to Know</h2>
+</div>
+<div class="tips-grid">
+  {% for tip in other %}
+  <div class="tip-card">
+    <div class="tip-meta">
+      <span class="badge grey">{{ tip.category }}</span>
+      <span class="tip-num">#{{ tip.id }}</span>
+    </div>
+    <h3>{{ tip.title }}</h3>
+    <p>{{ tip.detail }}</p>
+    <div class="tip-source">Source: {{ tip.source }}</div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<div class="section-head"><h2>Booking Checklist for Mom's Trip</h2></div>
+<div class="checklist">
+  <label><input type="checkbox"> Open <strong>etihad.com</strong> in Incognito mode</label>
+  <label><input type="checkbox"> Search CCU → FRA, select a date in early July</label>
+  <label><input type="checkbox"> Choose <strong>"Flex" fare class</strong> (not Saver)</label>
+  <label><input type="checkbox"> Add <strong>Abu Dhabi Stopover</strong> if desired (free)</label>
+  <label><input type="checkbox"> Request <strong>special assistance / wheelchair</strong> if needed</label>
+  <label><input type="checkbox"> Pay directly on the airline website (not OTA)</label>
+  <label><input type="checkbox"> Save booking confirmation + airline phone number</label>
+  <label><input type="checkbox"> Set a <strong>Google Flights alert</strong> for 2 weeks post-booking (catch drops)</label>
+  <label><input type="checkbox"> Check-in online 24h before departure</label>
+</div>
+
+{% endblock %}

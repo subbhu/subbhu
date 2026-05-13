@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-title">
+  <h1>Airport Optimizer</h1>
+  <p>Compare origin airports near Kolkata by total trip cost to Frankfurt</p>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Airport</th>
+        <th>Code</th>
+        <th>Drive / Travel</th>
+        <th>Travel Cost</th>
+        <th>Best Airfare (₹)</th>
+        <th>Best Airline</th>
+        <th>Est. Total (₹)</th>
+        <th>Verdict</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for ap in airports %}
+      {% set total = (ap.best_price or 0) + (ap.drive_cost_inr or 0) %}
+      <tr class="{% if loop.first %}row-best{% endif %}">
+        <td><strong>{{ ap.name }}</strong></td>
+        <td><span class="badge blue">{{ ap.code }}</span></td>
+        <td>
+          {% if ap.drive_hours is none %}
+            Fly domestic first
+          {% else %}
+            {{ ap.drive_hours }}h drive
+          {% endif %}
+        </td>
+        <td>
+          {% if ap.drive_cost_inr is none %}
+            ~₹3,000–5,000
+          {% elif ap.drive_cost_inr == 0 %}
+            <span class="badge green">Free (home airport)</span>
+          {% else %}
+            ₹{{ "{:,}".format(ap.drive_cost_inr) }}
+          {% endif %}
+        </td>
+        <td class="price">
+          {% if ap.best_price %}₹{{ "{:,}".format(ap.best_price) }}{% else %}N/A{% endif %}
+        </td>
+        <td>{{ ap.best_airline }}</td>
+        <td class="price"><strong>
+          {% if ap.best_price %}₹{{ "{:,}".format(total) }}{% else %}N/A{% endif %}
+        </strong></td>
+        <td>
+          {% if loop.first %}
+            <span class="badge green">✓ Best Value</span>
+          {% else %}
+            <span class="badge grey">Compare</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="info-box">
+  <h3>Why CCU is almost always best for your mom</h3>
+  <ul>
+    <li><strong>No connecting domestic leg</strong> — fewer flights = less stress and less risk of missed connection</li>
+    <li><strong>No extra baggage transfers</strong> — international check-in at CCU straight to Frankfurt</li>
+    <li><strong>Etihad, Qatar, Emirates all fly from CCU directly</strong> — no need to go to Delhi or Mumbai</li>
+    <li>Nearby airports (BBI, GAU) have limited international routes and would require an extra domestic hop</li>
+  </ul>
+</div>
+
+{% endblock %}

@@ -1,0 +1,244 @@
+/* ─── Reset & Base ─────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #0f172a;
+  --surface:   #1e293b;
+  --surface2:  #273549;
+  --border:    #334155;
+  --text:      #e2e8f0;
+  --muted:     #94a3b8;
+  --accent:    #6366f1;
+  --green:     #22c55e;
+  --red:       #ef4444;
+  --yellow:    #f59e0b;
+  --blue:      #38bdf8;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ─── Header ─────────────────────────────────────────────────────────────── */
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 100;
+}
+.header-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; gap: 24px;
+  padding: 12px 24px;
+}
+.logo { font-size: 18px; font-weight: 700; color: var(--text); white-space: nowrap; }
+.route-badge {
+  font-size: 12px; color: var(--muted);
+  background: var(--surface2); border: 1px solid var(--border);
+  padding: 3px 10px; border-radius: 20px; white-space: nowrap;
+}
+nav { display: flex; gap: 6px; margin-left: auto; }
+nav a {
+  color: var(--muted); font-size: 14px; font-weight: 500;
+  padding: 6px 14px; border-radius: 8px; transition: all .15s;
+}
+nav a:hover { color: var(--text); background: var(--surface2); text-decoration: none; }
+nav a.active { color: var(--text); background: var(--accent); }
+
+/* ─── Demo Banner ─────────────────────────────────────────────────────────── */
+.demo-banner {
+  background: #1c1917; border-bottom: 1px solid #78350f;
+  color: #fbbf24; font-size: 13px; text-align: center; padding: 8px 24px;
+}
+.demo-banner a { color: #fcd34d; }
+.demo-banner code { background: #292524; padding: 1px 6px; border-radius: 4px; font-size: 12px; }
+
+/* ─── Main ────────────────────────────────────────────────────────────────── */
+main { max-width: 1200px; margin: 0 auto; padding: 32px 24px; flex: 1; width: 100%; }
+
+.page-title { margin-bottom: 28px; }
+.page-title h1 { font-size: 26px; font-weight: 700; }
+.page-title p  { color: var(--muted); margin-top: 4px; }
+
+.section-head { margin: 32px 0 16px; }
+.section-head h2 { font-size: 18px; font-weight: 600; }
+.section-head p  { color: var(--muted); font-size: 13px; margin-top: 3px; }
+
+/* ─── Summary Cards ──────────────────────────────────────────────────────── */
+.summary-cards {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px;
+  margin-bottom: 32px;
+}
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 18px 20px;
+}
+.card.highlight { border-color: var(--accent); background: #1e1b4b; }
+.card-label { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.card-value { font-size: 22px; font-weight: 700; margin: 4px 0; }
+.card-sub   { font-size: 12px; color: var(--muted); }
+
+/* ─── Alert ──────────────────────────────────────────────────────────────── */
+.alert-drop {
+  background: #14532d; border: 1px solid var(--green);
+  color: #86efac; border-radius: 10px; padding: 12px 18px; margin-bottom: 24px;
+}
+
+/* ─── Date Picker ─────────────────────────────────────────────────────────── */
+.date-form { margin-bottom: 20px; }
+.date-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill {
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--muted); padding: 6px 14px; border-radius: 20px;
+  font-size: 13px; font-weight: 500; cursor: pointer; transition: all .15s;
+}
+.pill:hover { border-color: var(--accent); color: var(--text); }
+.pill.active { background: var(--accent); border-color: var(--accent); color: white; }
+
+/* ─── Table ──────────────────────────────────────────────────────────────── */
+.table-wrap {
+  overflow-x: auto; border: 1px solid var(--border);
+  border-radius: 12px; margin-bottom: 16px;
+}
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th {
+  background: var(--surface2); padding: 11px 16px;
+  text-align: left; font-weight: 600; font-size: 12px;
+  text-transform: uppercase; letter-spacing: .04em; color: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+td {
+  padding: 12px 16px; border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+tr:last-child td { border-bottom: none; }
+tr.row-best { background: #1e1b4b; }
+tr.row-ok:hover { background: var(--surface2); }
+.price { font-weight: 700; font-size: 15px; }
+
+/* ─── Badges ─────────────────────────────────────────────────────────────── */
+.badge {
+  display: inline-block; padding: 2px 9px; border-radius: 12px;
+  font-size: 11px; font-weight: 600; letter-spacing: .03em;
+}
+.badge.green { background: #14532d; color: #86efac; }
+.badge.red   { background: #450a0a; color: #fca5a5; }
+.badge.blue  { background: #0c4a6e; color: #7dd3fc; }
+.badge.grey  { background: var(--surface2); color: var(--muted); }
+
+/* ─── Buttons ─────────────────────────────────────────────────────────────── */
+.btn-book {
+  display: inline-block; background: var(--accent); color: white;
+  padding: 6px 14px; border-radius: 8px; font-size: 13px; font-weight: 600;
+  transition: opacity .15s;
+}
+.btn-book:hover { opacity: .85; text-decoration: none; }
+
+/* ─── Chart ──────────────────────────────────────────────────────────────── */
+.chart-wrap {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px; margin-bottom: 12px; overflow: hidden;
+}
+
+/* ─── Quick Booking Links ────────────────────────────────────────────────── */
+.link-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;
+  margin-top: 8px;
+}
+.link-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 18px 20px;
+  display: flex; flex-direction: column; gap: 4px;
+  transition: border-color .15s, transform .1s;
+}
+.link-card:hover { border-color: var(--accent); transform: translateY(-2px); text-decoration: none; }
+.link-airline { font-weight: 700; font-size: 15px; color: var(--text); }
+.link-note    { font-size: 12px; color: var(--muted); }
+.link-est     { font-size: 14px; font-weight: 600; color: var(--green); margin-top: 6px; }
+
+/* ─── Info Box ───────────────────────────────────────────────────────────── */
+.info-box {
+  background: var(--surface); border: 1px solid var(--border);
+  border-left: 4px solid var(--accent); border-radius: 8px;
+  padding: 18px 20px; margin: 20px 0;
+}
+.info-box.green { border-left-color: var(--green); }
+.info-box h3 { font-size: 15px; margin-bottom: 8px; }
+.info-box ul, .info-box ol { padding-left: 20px; }
+.info-box li { margin: 4px 0; }
+
+/* ─── Tips Grid ──────────────────────────────────────────────────────────── */
+.tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.tip-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 20px;
+}
+.tip-card.critical { border-color: #7f1d1d; background: #1c0a0a; }
+.tip-card.high     { border-color: #78350f; background: #1c1000; }
+.tip-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.tip-num  { font-size: 11px; color: var(--muted); }
+.tip-card h3 { font-size: 15px; margin-bottom: 8px; }
+.tip-card p  { font-size: 14px; color: var(--muted); }
+.tip-card ol, .tip-card ul { padding-left: 18px; font-size: 14px; color: var(--muted); }
+.tip-card li { margin: 4px 0; }
+.tip-icon { font-size: 28px; margin-bottom: 8px; }
+.tip-source { font-size: 11px; color: var(--muted); margin-top: 10px; border-top: 1px solid var(--border); padding-top: 8px; }
+
+/* ─── Stopover Cards ─────────────────────────────────────────────────────── */
+.stopover-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
+.stopover-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; overflow: hidden;
+}
+.stopover-header {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 20px; background: var(--surface2); border-bottom: 1px solid var(--border);
+}
+.stopover-header h2 { font-size: 17px; margin-bottom: 4px; }
+.flag { font-size: 32px; }
+.stopover-body { padding: 16px 20px; }
+.stopover-row { display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+.stopover-row:last-child { border-bottom: none; }
+.stopover-row .label { min-width: 110px; font-weight: 600; color: var(--muted); flex-shrink: 0; }
+.stopover-footer { padding: 16px 20px; border-top: 1px solid var(--border); }
+
+/* ─── Checklist ──────────────────────────────────────────────────────────── */
+.checklist {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px;
+}
+.checklist label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-size: 14px; }
+.checklist input[type=checkbox] { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--accent); flex-shrink: 0; }
+
+/* ─── Empty State ─────────────────────────────────────────────────────────── */
+.empty-state {
+  text-align: center; padding: 40px; color: var(--muted);
+  border: 1px dashed var(--border); border-radius: 12px;
+}
+
+/* ─── Demo Note ──────────────────────────────────────────────────────────── */
+.demo-note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+/* ─── Footer ─────────────────────────────────────────────────────────────── */
+footer {
+  border-top: 1px solid var(--border); padding: 16px 24px;
+  text-align: center; font-size: 12px; color: var(--muted);
+}
+
+/* ─── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .header-inner { flex-wrap: wrap; }
+  .route-badge { display: none; }
+  nav { margin-left: 0; }
+  .summary-cards { grid-template-columns: 1fr 1fr; }
+  .stopover-grid { grid-template-columns: 1fr; }
+}
